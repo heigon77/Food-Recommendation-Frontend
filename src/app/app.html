@@ -1,0 +1,95 @@
+<div class="app">
+  <header class="hero">
+    <h1>🍽️ Food Pairing AI</h1>
+    <p class="sub">Pick a few foods and discover combinations that go well together.</p>
+  </header>
+
+  <section class="picker">
+    <div class="search">
+      <input
+        type="text"
+        [value]="query()"
+        (input)="onInput($event)"
+        [disabled]="loadingFoods()"
+        [placeholder]="
+          loadingFoods()
+            ? 'Loading foods…'
+            : 'Search a food…  (e.g. tomato, salmon, chocolate)'
+        "
+        autocomplete="off"
+        spellcheck="false"
+      />
+      @if (matches().length) {
+        <ul class="dropdown">
+          @for (f of matches(); track f) {
+            <li (click)="add(f)">{{ f }}</li>
+          }
+        </ul>
+      }
+    </div>
+
+    @if (selected().length) {
+      <div class="chips">
+        @for (f of selected(); track f) {
+          <span class="chip">
+            {{ f }}
+            <button (click)="remove(f)" aria-label="Remove">×</button>
+          </span>
+        }
+      </div>
+    } @else {
+      <p class="empty-hint">Start typing to add foods you have or like.</p>
+    }
+
+    <div class="actions">
+      <button
+        class="btn primary"
+        (click)="getSuggestions()"
+        [disabled]="!selected().length || loading()"
+      >
+        @if (loading()) { Finding pairings… } @else { Suggest combinations }
+      </button>
+      @if (selected().length) {
+        <button class="btn ghost" (click)="clearAll()">Clear</button>
+      }
+    </div>
+  </section>
+
+  @if (loading()) {
+    <p class="note">
+      ⏳ The first request can take ~30–60s while the free Hugging Face Space wakes up
+      (cold start). Hang tight.
+    </p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (suggestions().length) {
+    <section class="results">
+      <h2>Goes well with…</h2>
+      <ul class="suggestions">
+        @for (s of suggestions(); track s.food) {
+          <li class="suggestion">
+            <div class="line">
+              <span class="name">{{ s.food }}</span>
+              <span class="meta">
+                <span class="score">{{ s.score.toFixed(2) }}</span>
+                <button class="add-more" (click)="add(s.food)" title="Add to my picks">+ add</button>
+              </span>
+            </div>
+            <div class="bar"><div class="fill" [style.width.%]="scorePct(s)"></div></div>
+          </li>
+        }
+      </ul>
+    </section>
+  } @else if (hasSearched() && !loading() && !error()) {
+    <p class="note">No suggestions for that selection — try different foods.</p>
+  }
+
+  <footer class="foot">
+    item2vec trained on RecipeNLG ·
+    <a [href]="apiDocs" target="_blank" rel="noopener">API docs</a>
+  </footer>
+</div>
