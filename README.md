@@ -1,14 +1,16 @@
 # 🍽️ Food Recommendation — Frontend
 
 Angular UI for the **Food Recommendation System**: pick a few foods and get
-combinations that go well together. It talks to the FastAPI backend (item2vec
-trained on RecipeNLG) running on a Hugging Face Space.
+combinations that go well together. It talks to the FastAPI backend (a **LightGCN**
+graph-neural-net recommender trained on RecipeNLG) running on a Hugging Face Space.
+
+🔗 **Live demo:** <https://food-recommendation.heigonsoldera77.workers.dev/>
 
 Part of a multi-repo project:
 
 | Repo | Role |
 |------|------|
-| [Food-Recommendation-Training](https://github.com/heigon77/Food-Recommendation-Training) | Train item2vec, export the model |
+| [Food-Recommendation-Training](https://github.com/heigon77/Food-Recommendation-Training) | Train the LightGCN recommender, export the model |
 | [Food-Recommendation-Backend](https://huggingface.co/spaces/heigon77/Food-Recommendation-Backend) | FastAPI API on a Hugging Face Space |
 | **Food-Recommendation-Frontend** (this) | Angular UI: food picker + suggestions |
 
